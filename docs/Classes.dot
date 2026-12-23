@@ -1,0 +1,10 @@
+digraph G { graph [dpi=170,bgcolor="white",pad=.3,nodesep=.28,ranksep=.52]; node [fontname="DejaVu Sans",fontsize=11,style=filled,color="#19695d",fillcolor="#edf7f4",margin=".19,.11"]; edge [fontname="DejaVu Sans",color="#355365",fontsize=10];
+node[shape=record];
+F[label="{MainForm : Form|- board : Board\l- pulse : Pulse\l- audio : Audio\l| - Render()\l- Advance()\l- Search()\l- Guide()\l}"];
+B[label="{Board|+ Orders : List(Order)\l- serial : int\l|+ Add() : Order\l+ Cancel(o)\l+ Advance(o, courier)\l}"];
+O[label="{Order|+ Id : int\l+ Stage : int\l+ Courier : string\l+ Note : string\l+ Items : List(Item)\l|+ Total : int\l+ Change(item, delta)\l+ ToString()\l}"];
+I[label="{Item|+ Title : string\l+ Price : int\l+ Qty : int\l|+ ToString()\l}"];
+P[label="{Pulse|- frame : int\l|+ Start()\l+ Tick(box, label) : bool\l}"];
+A[label="{Audio|- player : SoundPlayer\l|+ Play(name)\l+ Dispose()\l}"];
+D[label="{Documents| - folder : string\l|+ Read(file) : string\l}"];
+F->{B P A}[dir=both,arrowtail=diamond]; F->D[style=dashed,label="читает"]; B->O[dir=both,arrowtail=diamond,headlabel="0..*"];O->I[dir=both,arrowtail=diamond,headlabel="1..*"];}

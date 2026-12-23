@@ -1,0 +1,6 @@
+digraph G { graph [dpi=170,bgcolor="white",pad=.3,nodesep=.28,ranksep=.52]; node [fontname="DejaVu Sans",fontsize=11,style=filled,color="#19695d",fillcolor="#edf7f4",margin=".19,.11"]; edge [fontname="DejaVu Sans",color="#355365",fontsize=10];
+rankdir=LR; node [shape=plaintext,fillcolor=white]; a[label="«actor»\nДиспетчер"]; b[label="«actor»\nСборщик"]; c[label="«actor»\nКурьер"];
+subgraph cluster_system {label="Городская Еда"; node [shape=ellipse,fillcolor="#edf7f4"];
+u1[label="01  Добавить заказ"];u2[label="02  Отменить новый заказ"];u3[label="03  Найти по номеру"];u4[label="04  Просмотреть очередь"];u5[label="05  Начать сборку"];u6[label="06  Проверить состав"];u7[label="07  Изменить позиции"];u8[label="08  Завершить сборку"];u9[label="09  Подтвердить передачу"];u10[label="10  Выбрать курьера"];u11[label="11  Открыть справку"];
+u7->u6[style=dashed,arrowhead=open,label="«extend»"];u9->u10[style=dashed,arrowhead=open,label="«include»"];}
+edge[dir=none];a->{u1 u2 u3};b->{u4 u5 u6 u8 u9 u11};c->u9;}
