@@ -1,4 +1,4 @@
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 namespace CityFood {
  partial class MainForm {
     private void CodePress(object sender, KeyPressEventArgs e) {
@@ -14,6 +14,7 @@ namespace CityFood {
             case Keys.Delete: if(tbCode.Focused || guide) return; Run(CancelOrder); break;
             case Keys.Enter:
                 if(tbCode.Focused) Run(Search);
+                else if(!guide && (ActiveControl==btnMeal || ActiveControl==btnRider)) ((Button)ActiveControl).PerformClick();
                 else if(!guide) Run(Advance);
                 break;
             default: return;

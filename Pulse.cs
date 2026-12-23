@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 namespace CityFood {
  public class Pulse {
@@ -8,10 +8,10 @@ namespace CityFood {
         var old=box.Image;
         if(++frame>=16) {
             box.Image=null;
-            label.Text="  Сборка заказов";
+            label.Text="Дисплей сборщика";
             label.BackColor=box.BackColor;
         } else {
-            label.BackColor=frame%4<2 ? Color.Teal : box.BackColor;
+            label.BackColor=frame%4<2 ? Style.Yellow : box.BackColor;
             var bmp=new Bitmap(182,60);
             using(var g=Graphics.FromImage(bmp)) {
                 g.Clear(box.BackColor);
